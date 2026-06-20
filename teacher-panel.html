@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المعلم | منصة الأستاذ بشارة أسعد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="see.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .panel-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1rem;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background-color: rgba(229, 9, 20, 0.1);
+            color: var(--primary-color);
+        }
+        .panel-section {
+            display: none;
+        }
+        .panel-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpeg" alt="لوجو">
+                <span>لوحة تحكم المعلم</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">معاينة الموقع <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="#" id="logout-btn" class="text-primary">تسجيل الخروج</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="text-primary" style="margin-bottom: 2rem;">إدارة محتوى المنصة</h1>
+        
+        <div class="panel-nav">
+            <button class="tab-btn active" data-target="manage-lessons">إدارة الحصص</button>
+            <button class="tab-btn" data-target="manage-exams">إدارة الامتحانات</button>
+            <button class="tab-btn" data-target="manage-results">تصحيح ونتائج الطلاب</button>
+            <button class="tab-btn" data-target="manage-messages">رسائل التواصل</button>
+            <button class="tab-btn" data-target="manage-cms">إدارة نصوص الموقع</button>
+        </div>
+
+        <!-- Lessons Section -->
+        <section id="manage-lessons" class="panel-section active">
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3 class="card-title"><i class="fas fa-plus"></i> إضافة / تعديل حصة</h3>
+                <form id="lesson-form">
+                    <input type="hidden" id="lesson-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>عنوان الحصة:</label>
+                            <input type="text" id="lesson-title" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>رابط الفيديو (Embed URL):</label>
+                            <input type="url" id="lesson-url" class="form-control" placeholder="https://www.youtube.com/embed/..." required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف الحصة:</label>
+                        <textarea id="lesson-desc" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">حفظ الحصة</button>
+                    <button type="reset" class="btn btn-outline">إلغاء</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-list"></i> الحصص المضافة</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>العنوان</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lessons-list">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exams Section -->
+        <section id="manage-exams" class="panel-section">
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3 class="card-title"><i class="fas fa-file-alt"></i> إضافة / تعديل امتحان</h3>
+                <form id="exam-form">
+                    <input type="hidden" id="exam-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>عنوان الامتحان:</label>
+                            <input type="text" id="exam-title" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>وصف الامتحان:</label>
+                            <input type="text" id="exam-desc" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: rgba(255,255,255,0.05); padding: 1rem; border-radius: 4px; margin-bottom: 1.5rem; border: 1px dashed var(--card-border);">
+                        <h4 style="margin-bottom: 1rem; color: var(--text-muted);">إضافة سؤال للامتحان</h4>
+                        <div class="form-group">
+                            <label>نوع السؤال:</label>
+                            <select id="q-type" class="form-control" onchange="toggleQuestionType()">
+                                <option value="mcq">اختيار من متعدد</option>
+                                <option value="essay">سؤال مقالي</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>نص السؤال:</label>
+                            <input type="text" id="q-text" class="form-control">
+                        </div>
+                        <div id="mcq-options-container">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>الخيار الأول:</label>
+                                    <input type="text" id="q-opt1" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>الخيار الثاني:</label>
+                                    <input type="text" id="q-opt2" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>الخيار الثالث:</label>
+                                    <input type="text" id="q-opt3" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 0.75rem;">
+                            <label>درجة السؤال (اختياري - الافتراضي 1):</label>
+                            <input type="number" id="q-marks" class="form-control" min="1" placeholder="1" style="max-width: 100px;">
+                        </div>
+                        <button type="button" id="add-q-btn" class="btn btn-outline" style="width: 100%;">+ إضافة السؤال للقائمة</button>
+                        
+                        <div style="margin-top: 1rem;">
+                            <strong>الأسئلة المضافة:</strong>
+                            <ol id="questions-list" style="margin-right: 1.5rem; color: var(--text-muted); padding-top: 0.5rem;"></ol>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">حفظ الامتحان</button>
+                    <button type="button" class="btn btn-outline" onclick="resetExamForm()">إلغاء</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-list"></i> الامتحانات المضافة</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>العنوان</th>
+                                <th>عدد الأسئلة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exams-list">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="manage-results" class="panel-section">
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3 class="card-title"><i class="fas fa-check-double"></i> تصحيح الامتحانات (بانتظار المراجعة)</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;"><i class="fas fa-info-circle"></i> اطلع على إجابات الطالب وأدخل درجة كل سؤال يدوياً، ثم اضغط اعتماد النتيجة لتظهر في صفحة النتائج.</p>
+                <div id="pending-results-container">
+                    <!-- Pending exams injected here -->
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-chart-bar"></i> النتائج المعتمدة (لوحة الشرف)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>اسم الطالب</th>
+                                <th>الامتحان</th>
+                                <th>الدرجة</th>
+                                <th>الحالة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-results-list">
+                            <!-- Injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Section -->
+        <section id="manage-messages" class="panel-section">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-envelope"></i> رسائل التواصل</h3>
+                <div id="messages-list">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CMS Section -->
+        <section id="manage-cms" class="panel-section">
+            <div class="card">
+                <h3 class="card-title"><i class="fas fa-edit"></i> تعديل نصوص الموقع</h3>
+                <form id="cms-form">
+                    <h4 style="margin-top: 1rem; color: var(--primary-color);">الرئيسية (Hero)</h4>
+                    <div class="form-group">
+                        <label>عنوان الهيرو:</label>
+                        <input type="text" id="cms-heroTitle" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>وصف الهيرو:</label>
+                        <textarea id="cms-heroDesc" class="form-control"></textarea>
+                    </div>
+
+                    <h4 style="margin-top: 1.5rem; color: var(--primary-color);">صفحة الحصص</h4>
+                    <div class="form-group"><label>العنوان:</label><input type="text" id="cms-lessonsTitle" class="form-control"></div>
+                    <div class="form-group"><label>الوصف:</label><textarea id="cms-lessonsDesc" class="form-control"></textarea></div>
+
+                    <h4 style="margin-top: 1.5rem; color: var(--primary-color);">صفحة الامتحانات</h4>
+                    <div class="form-group"><label>العنوان:</label><input type="text" id="cms-examsTitle" class="form-control"></div>
+                    <div class="form-group"><label>الوصف:</label><textarea id="cms-examsDesc" class="form-control"></textarea></div>
+
+                    <h4 style="margin-top: 1.5rem; color: var(--primary-color);">صفحة النتائج</h4>
+                    <div class="form-group"><label>العنوان:</label><input type="text" id="cms-resultsTitle" class="form-control"></div>
+                    <div class="form-group"><label>الوصف:</label><textarea id="cms-resultsDesc" class="form-control"></textarea></div>
+
+                    <h4 style="margin-top: 1.5rem; color: var(--primary-color);">صفحة تواصل معنا</h4>
+                    <div class="form-group"><label>العنوان:</label><input type="text" id="cms-contactTitle" class="form-control"></div>
+                    <div class="form-group"><label>الوصف:</label><textarea id="cms-contactDesc" class="form-control"></textarea></div>
+
+                    <button type="submit" class="btn" style="margin-top: 1.5rem;">حفظ وتحديث نصوص الموقع</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/teacher.js"></script>
+    <script>
+        function toggleQuestionType() {
+            const type = document.getElementById('q-type').value;
+            const mcqContainer = document.getElementById('mcq-options-container');
+            if (type === 'essay') {
+                mcqContainer.style.display = 'none';
+            } else {
+                mcqContainer.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

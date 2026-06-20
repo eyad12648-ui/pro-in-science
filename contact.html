@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | منصة الأستاذ بشارة أسعد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="see.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.jpeg" alt="لوجو">
+                <span>بشارة أسعد</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="lessons.html">الحصص</a></li>
+                <li><a href="exams.html">الامتحانات</a></li>
+                <li><a href="results.html">النتائج</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="text-primary" style="border-right: 5px solid var(--primary-color); padding-right: 15px;" data-cms="contactTitle">تواصل معنا</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;" data-cms="contactDesc">نسعد بتواصلكم معنا والإجابة على كافة استفساراتكم.</p>
+        
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <form onsubmit="event.preventDefault(); 
+                            addMessage({
+                                name: document.getElementById('contact-name').value, 
+                                phone: document.getElementById('contact-phone').value, 
+                                message: document.getElementById('contact-message').value
+                            }); 
+                            alert('تم إرسال رسالتك بنجاح! سنقوم بالرد قريباً.'); 
+                            this.reset();">
+                <div class="form-group">
+                    <label>الاسم الثلاثي:</label>
+                    <input type="text" id="contact-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف:</label>
+                    <input type="tel" id="contact-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>الرسالة:</label>
+                    <textarea id="contact-message" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">إرسال الرسالة</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <img src="see.jpeg" alt="لوجو" class="footer-image">
+            <p>&copy; 2026 جميع الحقوق محفوظة لمنصة الأستاذ بشارة أسعد التعليمية.</p>
+            <div class="socials">
+                <a href="https://www.facebook.com/share/16isPgNxG8/" target="_blank" title="فيسبوك"><i class="fab fa-facebook"></i></a>
+                <a href="https://t.me/+SZ__Qv3Vfxc1MTk8" target="_blank" title="تيليجرام"><i class="fab fa-telegram"></i></a>
+                <a href="https://www.youtube.com/@besharaassaad3948" target="_blank" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/201221908820" target="_blank" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="developer-credit">
+                تم التصميم بواسطة إياد أحمد - <a href="https://wa.me/201019886616" target="_blank">01019886616</a>
+            </div>
+            <!-- Hidden trigger for teacher panel -->
+            <i class="fas fa-user-shield" id="teacher-trigger" title="تسجيل دخول المعلم"></i>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
